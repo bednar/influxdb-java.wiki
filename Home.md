@@ -17,7 +17,7 @@ The [Reactor](https://projectreactor.io) was adopted into Spring 5.0 and it is f
 ### Pros
 - [Modern & Hype](https://trends.google.com/trends/explore?date=all&q=reactive%20java)
 - Asynchronous
-- Build in back pressure
+- Built in back pressure
 
 
 ### Cons
