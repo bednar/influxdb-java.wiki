@@ -21,4 +21,4 @@ The [Reactor](https://projectreactor.io) was adopted into Spring 5.0 and it is f
 - Built in back pressure
 
 ### Cons
-- The reactive implementation needs a large library (Reactor - [1.3MB](https://mvnrepository.com/artifact/io.projectreactor/reactor-core/3.1.7.RELEASE)) => split java client into multimodule project ([Maven BOM pattern](https://howtodoinjava.com/maven/maven-bom-bill-of-materials-dependency/))
+- The reactive implementation needs a large library (RxJava - [2.2MB](https://mvnrepository.com/artifact/io.reactivex.rxjava2/rxjava/2.1.14)) => split java client into multimodule project ([Maven BOM pattern](https://howtodoinjava.com/maven/maven-bom-bill-of-materials-dependency/))
