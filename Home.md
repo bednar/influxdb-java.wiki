@@ -16,9 +16,9 @@ The [Reactor](https://projectreactor.io) was adopted into Spring 5.0 and it is f
 
 ### Pros
 - [Modern & Hype](https://trends.google.com/trends/explore?date=all&q=reactive%20java)
+- Performance
 - Asynchronous
 - Built in back pressure
-
 
 ### Cons
 - The reactive implementation needs a large library (Reactor - [1.3MB](https://mvnrepository.com/artifact/io.projectreactor/reactor-core/3.1.7.RELEASE)) => split java client into multimodule project ([Maven BOM pattern](https://howtodoinjava.com/maven/maven-bom-bill-of-materials-dependency/))
