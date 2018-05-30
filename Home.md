@@ -51,7 +51,7 @@ public interface InfluxDBReactive
 	Maybe<Point> write(@Nonnull Point point);
 
 	/**
-	 * Saves all given entities.
+	 * Write a bag of Points to the default database.
 	 *
 	 * @param points The points to write
 	 *
@@ -60,12 +60,42 @@ public interface InfluxDBReactive
 	Flowable<Point> writeAll(@Nonnull Iterable<Point> points);
 
 	/**
-	 * Saves all given entities.
+	 * Write a stream of Points to the default database.
 	 *
 	 * @param pointStream The stream of points to write
 	 *
 	 * @return {@link Flowable} emitting the saved entities.
 	 */
 	Flowable<Point> writeAll(@Nonnull Publisher<Point> pointStream);
+
+	/**
+	 * Write a single Measurement to the default database.
+	 *
+	 * @param measurement The measurement to write
+	 * @param <M>         The type of the measurement - POJO
+	 *
+	 * @return {@link Maybe} emitting the saved entity.
+	 */
+	<M> Maybe<M> writeMeasurement(@Nonnull M measurement);
+
+	/**
+	 * Write a bag of Measurements to the default database.
+	 *
+	 * @param measurements The measurements to write
+	 * @param <M>          The type of the measurement - POJO
+	 *
+	 * @return {@link Flowable} emitting the saved entities.
+	 */
+	<M> Flowable<M> writeAllMeasurements(@Nonnull Iterable<M> measurements);
+
+	/**
+	 * Write a stream of Measurements to the default database.
+	 *
+	 * @param pointStream The stream of measurements to write
+	 * @param <M>         The type of the measurement - POJO
+	 *
+	 * @return {@link Flowable} emitting the saved entities.
+	 */
+	<M> Flowable<M> writeAllMeasurements(@Nonnull Publisher<M> pointStream);
 }
 ```
