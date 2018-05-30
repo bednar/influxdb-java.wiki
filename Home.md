@@ -42,6 +42,7 @@ Flowable<WeatherMeasurement> observeWeather = Flowable.interval(10, TimeUnit.SEC
 
 	return new WeatherMeasurement(actualTemperature);
 });
+reactive.writeMeasurements(observeWeather);
 ```
 
 ```
