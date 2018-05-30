@@ -28,6 +28,12 @@ We can use the [Retrofit RxJava adapter](https://github.com/square/retrofit/tree
 - The reactive implementation needs a large library (RxJava - [2.2MB](https://mvnrepository.com/artifact/io.reactivex.rxjava2/rxjava/2.1.14)) => split java client into multimodule project; backward compatible by [Maven BOM pattern](https://howtodoinjava.com/maven/maven-bom-bill-of-materials-dependency/)
 
 ### InfluxDBReactive
+
+The maximize reusing the implementation from InfluxDB.java:
+- Mapping to/from POJO
+- Batching
+- org.influxdb.impl.InfluxDBService
+ 
 ```
 package org.influxdb;
 
