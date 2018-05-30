@@ -12,15 +12,9 @@ The [Reactor](https://projectreactor.io) was adopted into Spring 5.0 and it is f
 - Spring Data - [Reactive data access](https://docs.spring.io/spring-data/commons/docs/current/api/org/springframework/data/repository/reactive/ReactiveCrudRepository.html)
    - [Reactive Couchbase](https://github.com/spring-projects/spring-data-couchbase/blob/master/src/main/java/org/springframework/data/couchbase/repository/support/SimpleReactiveCouchbaseRepository.java)
    - [Reactive Mongo](https://github.com/spring-projects/spring-data-mongodb/blob/master/spring-data-mongodb/src/main/java/org/springframework/data/mongodb/repository/support/SimpleReactiveMongoRepository.java)
-   - [Reactice Cassandra](https://github.com/spring-projects/spring-data-cassandra/blob/master/spring-data-cassandra/src/main/java/org/springframework/data/cassandra/repository/support/SimpleReactiveCassandraRepository.java)
+   - [Reactive Cassandra](https://github.com/spring-projects/spring-data-cassandra/blob/master/spring-data-cassandra/src/main/java/org/springframework/data/cassandra/repository/support/SimpleReactiveCassandraRepository.java)
 
 We can use the [Retrofit RxJava adapter](https://github.com/square/retrofit/tree/master/retrofit-adapters/rxjava2).
-
-### InfluxDBReactive
-```
-public interface InfluxDBReactive {
-}
-```
 
 ### Pros
 - [Modern & Hype](https://trends.google.com/trends/explore?date=all&q=reactive%20java)
@@ -30,3 +24,48 @@ public interface InfluxDBReactive {
 
 ### Cons
 - The reactive implementation needs a large library (RxJava - [2.2MB](https://mvnrepository.com/artifact/io.reactivex.rxjava2/rxjava/2.1.14)) => split java client into multimodule project ([Maven BOM pattern](https://howtodoinjava.com/maven/maven-bom-bill-of-materials-dependency/))
+
+### InfluxDBReactive
+```
+package org.influxdb;
+
+import javax.annotation.Nonnull;
+
+import io.reactivex.Flowable;
+import io.reactivex.Maybe;
+import org.influxdb.dto.Point;
+import org.reactivestreams.Publisher;
+
+/**
+ * @author Jakub Bednar (bednar@github) (29/05/2018 14:58)
+ */
+public interface InfluxDBReactive
+{
+	/**
+	 * Write a single Point to the default database.
+	 *
+	 * @param point The point to write
+	 *
+	 * @return {@link Maybe} emitting the saved entity.
+	 */
+	Maybe<Point> write(@Nonnull Point point);
+
+	/**
+	 * Saves all given entities.
+	 *
+	 * @param points The points to write
+	 *
+	 * @return {@link Flowable} emitting the saved entities.
+	 */
+	Flowable<Point> writeAll(@Nonnull Iterable<Point> points);
+
+	/**
+	 * Saves all given entities.
+	 *
+	 * @param pointStream The stream of points to write
+	 *
+	 * @return {@link Flowable} emitting the saved entities.
+	 */
+	Flowable<Point> writeAll(@Nonnull Publisher<Point> pointStream);
+}
+```
