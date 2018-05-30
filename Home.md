@@ -1,3 +1,5 @@
+[(Client Improvements Plan)](https://github.com/influxdata/influxdb-java/wiki/Client-Improvements-Plan)
+
 # Reactive implementation of the InfluxDB client
 
 The reactive implementation should be solution for:
