@@ -46,6 +46,16 @@ List<WeatherMeasurement> measurements = reactive
 		
 LOG.info("Measurements: {}", measurements);
 ```
+
+```
+// Observer publishing pattern - every ten seconds write actual weather to InfluxDB
+Flowable<WeatherMeasurement> observeWeather = Flowable.interval(10, TimeUnit.SECONDS).map(time -> {
+			
+	Integer actualTemperature = getActualTemperature();
+
+	return new WeatherMeasurement(actualTemperature);
+});
+```
  
 ```
 package org.influxdb;
