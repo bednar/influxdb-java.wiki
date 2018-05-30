@@ -84,7 +84,7 @@ public interface InfluxDBReactive
 	 * Write a single Measurement to the default database.
 	 *
 	 * @param measurement The measurement to write
-	 * @param <M>         The type of the measurement - POJO
+	 * @param <M>         The type of the measurement (POJO)
 	 *
 	 * @return {@link Maybe} emitting the saved measurement.
 	 */
@@ -94,7 +94,7 @@ public interface InfluxDBReactive
 	 * Write a bag of Measurements to the default database.
 	 *
 	 * @param measurements The measurements to write
-	 * @param <M>          The type of the measurement - POJO
+	 * @param <M>          The type of the measurement (POJO)
 	 *
 	 * @return {@link Flowable} emitting the saved measurements.
 	 */
@@ -104,7 +104,7 @@ public interface InfluxDBReactive
 	 * Write a stream of Measurements to the default database.
 	 *
 	 * @param pointStream The stream of measurements to write
-	 * @param <M>         The type of the measurement - POJO
+	 * @param <M>         The type of the measurement (POJO)
 	 *
 	 * @return {@link Flowable} emitting the saved measurements.
 	 */
@@ -132,8 +132,8 @@ public interface InfluxDBReactive
 	 * Execute a query against a default database.
 	 *
 	 * @param query           the query to execute.
-	 * @param measurementType The type of the measurement - POJO
-	 * @param <M>             The type of the measurement - POJO
+	 * @param measurementType The type of the measurement (POJO)
+	 * @param <M>             The type of the measurement (POJO)
 	 *
 	 * @return {@link Flowable} emitting a List of Series which matched the query or {@link Flowable#empty()} if none
 	 * found.
@@ -144,8 +144,8 @@ public interface InfluxDBReactive
 	 * Execute a query against a default database.
 	 *
 	 * @param query           the query to execute. Uses the first emitted element to perform the find-query.
-	 * @param measurementType The type of the measurement - POJO
-	 * @param <M>             The type of the measurement - POJO
+	 * @param measurementType The type of the measurement (POJO)
+	 * @param <M>             The type of the measurement (POJO)
 	 *
 	 * @return {@link Flowable} emitting a List of Series which matched the query or {@link Maybe#empty()} if none
 	 * found.
