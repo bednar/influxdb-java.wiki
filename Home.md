@@ -34,6 +34,7 @@ The maximize reusing the implementation from InfluxDB.java:
 - Batching
 - org.influxdb.impl.InfluxDBService
 
+#### Examples
 ```
 InfluxDBReactive reactive = ...;
 
@@ -56,6 +57,7 @@ List<WeatherMeasurement> measurements = reactive
 			.blockingGet();
 ```
  
+#### API
 ```
 package org.influxdb;
 
