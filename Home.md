@@ -22,6 +22,7 @@ We can use the [Retrofit RxJava adapter](https://github.com/square/retrofit/tree
 - [Modern & Hype](https://trends.google.com/trends/explore?date=all&q=reactive%20java)
 - Performance
 - Asynchronous
+- Non-Blocking
 - Built in back pressure
 
 ### Cons
