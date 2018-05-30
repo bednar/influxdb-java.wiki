@@ -36,7 +36,7 @@ The maximize reusing the implementation from InfluxDB.java:
 - org.influxdb.impl.InfluxDBService
 
 #### Examples
-```
+```java
 InfluxDBReactive reactive = ...;
 
 // Observer publishing pattern - every ten seconds write actual weather to InfluxDB
@@ -59,7 +59,7 @@ List<WeatherMeasurement> measurements = reactive
 ```
  
 #### API
-```
+```java
 package org.influxdb;
 
 import javax.annotation.Nonnull;
