@@ -46,6 +46,7 @@ Flowable<WeatherMeasurement> observeWeather = Flowable.interval(10, TimeUnit.SEC
 });
 reactive.writeMeasurements(observeWeather);
 
+
 // Take First five Weather Measurements with temperature higher than 10		
 List<WeatherMeasurement> measurements = reactive
 			.query(new Query("select ", "select * from weather group by *"), WeatherMeasurement.class)
@@ -53,8 +54,6 @@ List<WeatherMeasurement> measurements = reactive
 			.take(5)
 			.toSortedList()
 			.blockingGet();
-		
-LOG.info("Measurements: {}", measurements);
 ```
  
 ```
