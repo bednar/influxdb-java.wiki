@@ -41,6 +41,8 @@ import org.influxdb.dto.QueryResult;
 import org.reactivestreams.Publisher;
 
 /**
+ * Proof-of-concept API
+ *
  * @author Jakub Bednar (bednar@github) (29/05/2018 14:58)
  */
 public interface InfluxDBReactive
@@ -119,5 +121,29 @@ public interface InfluxDBReactive
 	 * @return {@link Maybe} emitting a List of Series which matched the query or {@link Maybe#empty()} if none found.
 	 */
 	Maybe<QueryResult> query(@Nonnull final Publisher<Query> query);
+
+	/**
+	 * Execute a query against a default database.
+	 *
+	 * @param query           the query to execute.
+	 * @param measurementType The type of the measurement - POJO
+	 * @param <M>             The type of the measurement - POJO
+	 *
+	 * @return {@link Flowable} emitting a List of Series which matched the query or {@link Flowable#empty()} if none
+	 * found.
+	 */
+	<M> Flowable<M> query(@Nonnull final Query query, @Nonnull final Class<M> measurementType);
+
+	/**
+	 * Execute a query against a default database.
+	 *
+	 * @param query           the query to execute. Uses the first emitted element to perform the find-query.
+	 * @param measurementType The type of the measurement - POJO
+	 * @param <M>             The type of the measurement - POJO
+	 *
+	 * @return {@link Flowable} emitting a List of Series which matched the query or {@link Maybe#empty()} if none
+	 * found.
+	 */
+	<M> Flowable<M> query(@Nonnull final Publisher<Query> query, @Nonnull final Class<M> measurementType);
 }
 ```
