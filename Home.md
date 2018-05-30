@@ -35,8 +35,17 @@ The maximize reusing the implementation from InfluxDB.java:
 - org.influxdb.impl.InfluxDBService
 
 ```
-// Take First five Weather Measurements with temperature higher than 10
-		
+// Observer publishing pattern - every ten seconds write actual weather to InfluxDB
+Flowable<WeatherMeasurement> observeWeather = Flowable.interval(10, TimeUnit.SECONDS).map(time -> {
+			
+	Integer actualTemperature = getActualTemperature();
+
+	return new WeatherMeasurement(actualTemperature);
+});
+```
+
+```
+// Take First five Weather Measurements with temperature higher than 10		
 List<WeatherMeasurement> measurements = reactive
 			.query(new Query("select ", "select * from weather group by *"), WeatherMeasurement.class)
 			.filter(weatherMeasurement -> weatherMeasurement.temperature > 10)
@@ -45,16 +54,6 @@ List<WeatherMeasurement> measurements = reactive
 			.blockingGet();
 		
 LOG.info("Measurements: {}", measurements);
-```
-
-```
-// Observer publishing pattern - every ten seconds write actual weather to InfluxDB
-Flowable<WeatherMeasurement> observeWeather = Flowable.interval(10, TimeUnit.SECONDS).map(time -> {
-			
-	Integer actualTemperature = getActualTemperature();
-
-	return new WeatherMeasurement(actualTemperature);
-});
 ```
  
 ```
