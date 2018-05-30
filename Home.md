@@ -33,6 +33,19 @@ The maximize reusing the implementation from InfluxDB.java:
 - Mapping to/from POJO
 - Batching
 - org.influxdb.impl.InfluxDBService
+
+```
+// Take First five Weather Measurements with temperature higher than 10
+		
+List<WeatherMeasurement> measurements = reactive
+			.query(new Query("select ", "select * from weather group by *"), WeatherMeasurement.class)
+			.filter(weatherMeasurement -> weatherMeasurement.temperature > 10)
+			.take(5)
+			.toSortedList()
+			.blockingGet();
+		
+LOG.info("Measurements: {}", measurements);
+```
  
 ```
 package org.influxdb;
