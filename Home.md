@@ -23,7 +23,8 @@ We can use the [Retrofit RxJava adapter](https://github.com/square/retrofit/tree
 - Performance
 - Asynchronous
 - Non-Blocking
-- Built in back pressure
+- Built in Back Pressure
+- [Built in Batching](http://reactivex.io/RxJava/javadoc/io/reactivex/Observable.html#window-long-java.util.concurrent.TimeUnit-io.reactivex.Scheduler-long-boolean-int-)
 
 ### Cons
 - The reactive implementation needs a large library (RxJava - [2.2MB](https://mvnrepository.com/artifact/io.reactivex.rxjava2/rxjava/2.1.14)) => split java client into multimodule project; backward compatible by [Maven BOM pattern](https://howtodoinjava.com/maven/maven-bom-bill-of-materials-dependency/)
