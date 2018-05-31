@@ -1,2 +1,3 @@
 - [ ] Batching - [RxJava.window(...)](http://reactivex.io/RxJava/javadoc/io/reactivex/Observable.html#window-long-java.util.concurrent.TimeUnit-io.reactivex.Scheduler-long-boolean-int-)
 - [ ] Success & Error handling - 
+- [ ] Statistics
