@@ -4,4 +4,5 @@
 
 # Flux
 - [Syntax](https://github.com/influxdata/platform/tree/master/query#supported-functions)
+- [All functions](https://github.com/influxdata/platform/tree/master/query/functions) - in `Syntax` miss toKafka, toHttp
 - [Test cases](https://github.com/influxdata/platform/tree/master/query/querytest/test_cases)
